@@ -281,6 +281,66 @@ section[id]{scroll-margin-top:calc(var(--header-h) + env(safe-area-inset-top) + 
 .product-actions{display:flex;flex-direction:column;gap:.6rem;margin-top:auto;padding-top:1.25rem}
 .product-actions .btn{width:100%}
 
+/* ── Routine ─────────────────────────────── */
+.routine{background:var(--ivory-200);border-bottom:1px solid var(--line)}
+.routine-grid{display:grid;gap:1.2rem}
+.routine-card{
+  --accent:var(--burgundy-700);
+  display:flex;flex-direction:column;min-width:0;
+  padding:1.5rem 1.4rem 1.55rem;
+  background:var(--ivory-50);
+  border:1px solid rgba(20,52,40,.09);
+  border-top:3px solid var(--accent);
+  border-radius:var(--radius-lg);
+  box-shadow:0 22px 44px -36px rgba(20,52,40,.5);
+  scroll-margin-top:calc(var(--header-h) + env(safe-area-inset-top) + 16px);
+}
+.routine-card--replen{--accent:var(--forest-700)}
+.routine-card--dual{
+  background:linear-gradient(155deg,#fff 0%,var(--ivory-50) 60%,rgba(169,187,163,.22) 100%);
+  border-color:rgba(124,34,51,.18);
+  border-top-color:var(--accent);
+}
+.routine-kicker{
+  align-self:flex-start;
+  padding:.28rem .68rem;border-radius:999px;
+  background:rgba(124,34,51,.08);color:var(--accent);
+  font-size:.79rem;font-weight:600;line-height:1.55;letter-spacing:-.01em;
+}
+.routine-card--replen .routine-kicker{background:rgba(36,84,64,.09)}
+.routine-name{
+  margin-top:.8rem;
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(1.32rem,3.6vw,1.55rem);line-height:1.35;letter-spacing:-.02em;
+  color:var(--ink);
+}
+.routine-name .routine-name-sub{
+  display:block;margin-top:.25rem;
+  font-family:var(--font-body);font-weight:600;font-size:.72em;
+  color:var(--ink-soft);letter-spacing:-.01em;
+}
+.routine-source{margin-top:.35rem;font-size:.87rem;font-weight:600;line-height:1.6;color:var(--ink-soft)}
+.routine-desc{margin-top:.55rem;font-size:.97rem;line-height:1.82;color:var(--ink-soft);max-width:32em}
+.routine-facts{display:grid;gap:.35rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.routine-facts li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:.88rem;line-height:1.55;color:var(--ink-soft)}
+.routine-facts strong{font-weight:600;color:var(--ink);text-align:right}
+.routine-sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1.05rem}
+.routine-sets li{
+  display:flex;flex-direction:column;align-items:center;gap:.1rem;
+  padding:.62rem .4rem .68rem;
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+}
+.routine-sets span{
+  font-family:var(--font-display);font-weight:700;
+  font-size:1.08rem;line-height:1.25;color:var(--burgundy-700);
+  font-variant-numeric:tabular-nums;
+}
+.routine-sets strong{font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+.routine-set-note{margin-top:.7rem;font-size:.8rem;line-height:1.6;color:var(--ink-soft)}
+.routine-actions{display:flex;flex-direction:column;gap:.6rem;margin-top:auto;padding-top:1.2rem}
+.routine-actions .btn{width:100%}
+.routine-note{margin-top:1.15rem;font-size:.82rem;line-height:1.75;color:var(--ink-soft)}
+
 /* ── Upcoming ────────────────────────────── */
 .upcoming{
   position:relative;overflow:hidden;
@@ -419,8 +479,8 @@ body.modal-open{overflow:hidden}
   .spec-list > div{grid-template-columns:1fr;gap:.1rem;padding:.7rem 0}
 }
 @media (min-width:600px){
-  .product-actions{flex-direction:row;flex-wrap:wrap}
-  .product-actions .btn{width:auto;flex:1 1 auto}
+  .product-actions,.routine-actions{flex-direction:row;flex-wrap:wrap}
+  .product-actions .btn,.routine-actions .btn{width:auto;flex:1 1 auto}
   .biz-info{grid-template-columns:repeat(2,minmax(0,1fr))}
   .modal{align-items:center;padding:1.5rem}
   .modal-panel{border-radius:24px;max-height:86dvh}
@@ -441,6 +501,10 @@ body.modal-open{overflow:hidden}
   .strength + .strength{border-top:0;border-left:1px solid var(--line)}
   .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem;align-items:stretch}
   .product-body{padding:1.7rem 1.7rem 1.8rem}
+  .routine-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+  .routine-card--dual{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:2.4rem;align-items:stretch}
+  .routine-dual-side{display:flex;flex-direction:column}
+  .routine-dual-side .routine-sets{margin-top:.1rem}
   .footer-top{grid-template-columns:1fr auto;align-items:center}
   .footer-store{justify-self:end}
   .biz-info{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -475,6 +539,7 @@ body.modal-open{overflow:hidden}
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="#philosophy">브랜드</a>
       <a href="#products">제품</a>
+      <a href="#routine">루틴</a>
       <a href="#guide">이용 안내</a>
     </nav>
     <a class="header-cta" href="https://shop.coupang.com/A01729385" target="_blank" rel="noopener">쿠팡 공식 스토어</a>
@@ -620,7 +685,7 @@ body.modal-open{overflow:hidden}
 
       <div class="product-grid">
         <!-- 폴리코사놀 -->
-        <article class="product-card product-card--poli" aria-labelledby="poli-name">
+        <article class="product-card product-card--poli" id="product-poli" aria-labelledby="poli-name">
           <div class="product-media">
             <img src="poli.png" alt="해올린 폴리코사놀 600mg×120정 제품 이미지" width="1024" height="1024">
           </div>
@@ -647,7 +712,7 @@ body.modal-open{overflow:hidden}
         </article>
 
         <!-- 리플렌 -->
-        <article class="product-card product-card--replen" aria-labelledby="replen-name">
+        <article class="product-card product-card--replen" id="product-replen" aria-labelledby="replen-name">
           <div class="product-media">
             <img src="replen.png" alt="해올린 리플렌 바나바잎 코로솔산 600mg×120정 제품 이미지" width="1024" height="1024">
           </div>
@@ -673,6 +738,68 @@ body.modal-open{overflow:hidden}
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ── Routine ──────────────────────────── -->
+  <section class="section routine" id="routine" aria-labelledby="routine-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" id="routine-title">어떤 루틴이 맞을까요?</h2>
+        <p class="section-desc">두 가지 원료를 각자의 자리에서, 또는 함께. 지금 챙기고 싶은 하루의 습관에 따라 골라 보세요.</p>
+      </div>
+
+      <div class="routine-grid">
+        <article class="routine-card routine-card--poli" aria-labelledby="routine-poli-title">
+          <p class="routine-kicker">매일 활력·순환 관리 루틴</p>
+          <h3 class="routine-name" id="routine-poli-title">해올린 폴리코사놀</h3>
+          <p class="routine-source">사탕수수 왁스 유래 원료</p>
+          <p class="routine-desc">활기찬 하루 리듬과 가벼운 데일리 루틴을 챙기고 싶은 분께 추천합니다.</p>
+          <ul class="routine-facts">
+            <li><span>내용량</span><strong>600mg × 120정</strong></li>
+            <li><span>섭취방법</span><strong>1일 1회 1~2정</strong></li>
+          </ul>
+          <div class="routine-actions">
+            <a class="btn btn-buy" href="https://shop.coupang.com/A01729385" target="_blank" rel="noopener">쿠팡에서 구매하기</a>
+          </div>
+        </article>
+
+        <article class="routine-card routine-card--replen" aria-labelledby="routine-replen-title">
+          <p class="routine-kicker">식후 가벼운 밸런스 루틴</p>
+          <h3 class="routine-name" id="routine-replen-title">해올린 리플렌</h3>
+          <p class="routine-source">바나바잎 코로솔산 · 치커리 배합</p>
+          <p class="routine-desc">식사 후 편안하고 균형 잡힌 습관을 만들고 싶은 분께 추천합니다.</p>
+          <ul class="routine-facts">
+            <li><span>내용량</span><strong>600mg × 120정</strong></li>
+            <li><span>섭취방법</span><strong>1일 1회 1정</strong></li>
+          </ul>
+          <div class="routine-actions">
+            <a class="btn btn-buy" href="https://shop.coupang.com/A01729385" target="_blank" rel="noopener">쿠팡에서 구매하기</a>
+          </div>
+        </article>
+
+        <article class="routine-card routine-card--dual" aria-labelledby="routine-dual-title">
+          <div class="routine-dual-main">
+            <p class="routine-kicker">데일리 듀얼 루틴</p>
+            <h3 class="routine-name" id="routine-dual-title">듀얼 루틴 세트<span class="routine-name-sub">1+1 · 2+2 · 3+3</span></h3>
+            <p class="routine-source">해올린 폴리코사놀 + 해올린 리플렌</p>
+            <p class="routine-desc">두 가지 원료를 함께 챙기는 데일리 듀얼 루틴입니다. 두 제품을 한 번에 섭취하거나 가족·부부가 함께 챙기려는 분께 추천합니다.</p>
+          </div>
+          <div class="routine-dual-side">
+            <ul class="routine-sets" aria-label="듀얼 루틴 세트 구성">
+              <li><span>1+1</span><strong>2통 구성</strong></li>
+              <li><span>2+2</span><strong>4통 구성</strong></li>
+              <li><span>3+3</span><strong>6통 구성</strong></li>
+            </ul>
+            <p class="routine-set-note">세트 가격은 최종 확정 후 쿠팡 공식 스토어에 안내됩니다.</p>
+            <div class="routine-actions">
+              <a class="btn btn-buy" href="https://shop.coupang.com/A01729385" target="_blank" rel="noopener">쿠팡에서 구매하기</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="routine-note">해올린의 모든 제품은 건강기능식품이 아닌 일반식품(고형차)이며, 위 내용은 제품별 일상 섭취 루틴을 안내한 것입니다.</p>
     </div>
   </section>
 
